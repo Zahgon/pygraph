@@ -167,18 +167,7 @@ class DirectedGraph(object):
 
     def delete_edge_by_nodes(self, node_a, node_b):
         """Removes all the edges from node_a to node_b from the graph."""
-        node = self.get_node(node_a)
-
-        # Determine the edge ids
-        edge_ids = []
-        for e_id in node['edges']:
-            edge = self.get_edge(e_id)
-            if edge['vertices'][1] == node_b:
-                edge_ids.append(e_id)
-
-        # Delete the edges
-        for e in edge_ids:
-            self.delete_edge_by_id(e)
+        pass
 
     def delete_node(self, node_id):
         """Removes the node identified by node_id from the graph."""
@@ -200,27 +189,11 @@ class DirectedGraph(object):
 
     def move_edge_source(self, edge_id, node_a, node_b):
         """Moves an edge originating from node_a so that it originates from node_b."""
-        # Grab the edge
-        edge = self.get_edge(edge_id)
-
-        # Alter the vertices
-        edge['vertices'] = (node_b, edge['vertices'][1])
-
-        # Remove the edge from node_a
-        node = self.get_node(node_a)
-        node['edges'].remove(edge_id)
-
-        # Add the edge to node_b
-        node = self.get_node(node_b)
-        node['edges'].append(edge_id)
+        pass
 
     def move_edge_target(self, edge_id, node_a):
         """Moves an edge so that it targets node_a."""
-        # Grab the edge
-        edge = self.get_edge(edge_id)
-
-        # Alter the vertices
-        edge['vertices'] = (edge['vertices'][0], node_a)
+        pass
 
     def get_edge_ids_by_node_ids(self, node_a, node_b):
         """Returns a list of edge ids connecting node_a to node_b."""

@@ -670,72 +670,22 @@ def __convert_LF_dict_to_RF(x):
 
 def __check_left_side_conflict(x, y, dfs_data):
     """Checks to see if the frond xy will conflict with a frond on the left side of the embedding."""
-    l = dfs_data['FG']['l']
-    w, z = dfs_data['LF'][l]
-    return __check_conflict_fronds(x, y, w, z, dfs_data)
+    pass
 
 
 def __check_right_side_conflict(x, y, dfs_data):
     """Checks to see if the frond xy will conflict with a frond on the right side of the embedding."""
-    r = dfs_data['FG']['r']
-    w, z = dfs_data['RF'][r]
-    return __check_conflict_fronds(x, y, w, z, dfs_data)
+    pass
 
 
 def __check_conflict_fronds(x, y, w, z, dfs_data):
     """Checks a pair of fronds to see if they conflict. Returns True if a conflict was found, False otherwise."""
-
-    # Case 1: False frond and corresponding branch marker
-    # --x and w should both be negative, and either xy or wz should be the same value uu
-    if x < 0 and w < 0 and (x == y or w == z):
-        # --Determine if the marker and frond correspond (have the same low-value)
-        if x == w:
-            return True
-        return False
-
-    # Case 2: Fronds with an overlap
-    if b(x, dfs_data) == b(w, dfs_data) and x > w and w > y and y > z:
-        return False
-
-    # Case 3: Branch marker and a frond on that branch
-    if x < 0 or w < 0:
-        # --Determine which one is the branch marker
-        if x < 0:
-            u = abs(x)
-            t = y
-            x = w
-            y = z
-        else:
-            u = abs(w)
-            t = z
-        # --Run the rest of the tests
-        if b(x, dfs_data) == u and y < u and \
-                (x, y) in __dfsify_branch_uv(u, t, dfs_data):
-            return True
-        return False
-
-    # If non of the conflict conditions were met, then there are obviously no conflicts
-    return False
+    pass
 
 
 def __dfsify_branch_uv(u, v, dfs_data):
     """Helper function to convert the output of Bu(v) from edge ids to dfs-ordered fronds."""
-    buv = B(u, v, dfs_data)
-    new_list = []
-    for edge_id in buv:
-        edge = dfs_data['graph'].get_edge(edge_id)
-        j, k = edge['vertices']
-        d_x = D(j, dfs_data)
-        d_y = D(k, dfs_data)
-        if d_x < d_y:
-            smaller = d_x
-            larger = d_y
-        else:
-            smaller = d_y
-            larger = d_x
-        frond = (smaller, larger)
-        new_list.append(frond)
-    return new_list
+    pass
 
 
 # Helper functions -- these are not directly specified by the overall algorithm, they just calculate intermediate data
@@ -838,24 +788,12 @@ def __edge_weight(edge_id, dfs_data):
 
 def __calculate_bu_dfs(dfs_data):
     """Calculates the b(u) lookup table."""
-    u = dfs_data['ordering'][0]
-    b = {}
-    b[u] = D(u, dfs_data)
-    __calculate_bu_dfs_recursively(u, b, dfs_data)
-    return b
+    pass
 
 
 def __calculate_bu_dfs_recursively(u, b, dfs_data):
     """Calculates the b(u) lookup table with a recursive DFS."""
-    first_time = True
-    for v in dfs_data['adj'][u]:
-        if a(v, dfs_data) == u:
-            if first_time:
-                b[v] = b[u]
-            else:
-                b[v] = D(u, dfs_data)
-            __calculate_bu_dfs_recursively(v, b, dfs_data)
-        first_time = False
+    pass
 
 
 def is_type_I_branch(u, v, dfs_data):
@@ -878,7 +816,7 @@ def is_type_II_branch(u, v, dfs_data):
 
 def is_leaf(v, dfs_data):
     """Determines if v is a leaf (has no descendants)."""
-    return True if S(v, dfs_data) else False
+    pass
 
 
 def is_frond(u, v, dfs_data):
@@ -922,12 +860,12 @@ def __get_descendants(node, dfs_data):
 
 def __top_frond_left(dfs_data):
     """Returns the frond at the top of the LF stack."""
-    return dfs_data['LF'][-1]
+    pass
 
 
 def __top_frond_right(dfs_data):
     """Returns the frond at the top of the RF stack."""
-    return dfs_data['RF'][-1]
+    pass
 
 
 # Wrapper functions -- used to keep the syntax roughly the same as that used in the paper
@@ -967,22 +905,12 @@ def T(u, dfs_data):
 
 def B(u, v, dfs_data):
     """The branch at u containing v is the set of all edges incident on v or any descendant of v, if a(v) == u."""
-    """Bu(v) = {wx | w is in S*(v)}"""
-    if a(v, dfs_data) != u:
-        return None
-
-    return list(set([edge_id for w in S_star(v, dfs_data) for edge_id in dfs_data['graph'].get_node(w)['edges']]))
+    pass
 
 
 def stem(u, v, dfs_data):
     """The stem of Bu(v) is the edge uv in Bu(v)."""
-    #return dfs_data['graph'].get_first_edge_id_by_node_ids(u, v)
-    uv_edges = dfs_data['graph'].get_edge_ids_by_node_ids(u, v)
-    buv_edges = B(u, v, dfs_data)
-    for edge_id in uv_edges:
-        if edge_id in buv_edges:
-            return edge_id
-    return None # We should never, ever get here
+    pass
 
 
 def L1(v, dfs_data):
@@ -1005,13 +933,7 @@ def wt(u, v, dfs_data):
 
 def _L(dfs_data):
     """L(T) contains leaves and branch points for the DFS-tree T."""
-    """L(T) = {v | the first w in Adj[v] corresponds to a frond vw}."""
-    node_set = set()
-    for v, adj in list(dfs_data['adj'].items()):
-        w = adj[0]
-        if is_frond(v, w, dfs_data):
-            node_set.add(v)
-    return list(node_set)
+    pass
 
 
 def b(u, dfs_data):
@@ -1021,12 +943,12 @@ def b(u, dfs_data):
 
 def N(u, dfs_data):
     """The N(u) function used in the paper."""
-    return dfs_data['N_u_lookup'][u]
+    pass
 
 
 def N_prime(u, dfs_data):
     """The N'(u) function used in the paper."""
-    return dfs_data['N_prime_u_lookup'][u]
+    pass
 
 
 def F(i, dfs_data):
